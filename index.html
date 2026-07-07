@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estúdio Cerne | Em Breve</title>
+
+    <!--
+=====================================================================
+NICHO: Saúde e bem-estar — pilates, fisioterapia, estética, nutrição
+Mesma lógica da escola de música (pré-venda + fila de espera de
+turma), mas aqui o campo extra é "objetivo", não "instrumento" —
+ajuda o profissional a montar a turma por perfil de aluno/paciente.
+
+Esse é o único dos modelos com fundo claro — em saúde/bem-estar
+um visual mais aberto e "respirável" costuma passar mais confiança
+do que fundo escuro. Pra reaproveitar em outro cliente da área:
+  - Nome do negócio, texto de abertura e chips de serviço
+  - Opções do campo "Objetivo" no <select>
+  - Texto do desconto de fundação (ou remova se não for usar)
+  - GOOGLE_FORM_ACTION e os 3 ENTRY_ + ENTRY_OBJETIVO no <script>
+  - NUMERO_WHATSAPP
+=====================================================================
+-->
+
+    <style>
+      :root {
+        --bg: #ede6dc;
+        --bg-soft: #e0d5c5;
+        --ink: #2b2a26;
+        --ink-dim: #6b6357;
+        --accent: #4b5d45;
+        --accent-soft: #8a9483;
+        --card: #f7f3ec;
+        --line: rgba(43, 42, 38, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.001ms !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Albert Sans", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* ---- Respiração de abertura (assinatura) ---- */
+      .breath-screen {
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        animation: breathOut 0.6s ease forwards;
+        animation-delay: 2.1s;
+      }
+      @keyframes breathOut {
+        to {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+      }
+      .breath-circle {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        border: 1px solid var(--accent);
+        animation: breathe 2s ease-in-out 1;
+      }
+      @keyframes breathe {
+        0% {
+          transform: scale(0.72);
+          opacity: 0.45;
+        }
+        50% {
+          transform: scale(1.12);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(0.9);
+          opacity: 0.8;
+        }
+      }
+      .breath-label {
+        font-family: "DM Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-dim);
+      }
+
+      .wrap {
+        max-width: 560px;
+        width: 100%;
+        padding: 56px 28px;
+        text-align: center;
+        opacity: 0;
+        animation: fadeUp 0.8s ease forwards;
+        animation-delay: 2.1s;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .eyebrow {
+        font-family: "DM Mono", monospace;
+        font-size: 11.5px;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 16px;
+      }
+
+      .logo{
+        width: 200px;
+        text-align: center;
+        border-radius: 50%;
+        margin: 25px 10px;
+      }
+
+      h1 {
+        font-family: "Newsreader", serif;
+        font-style: italic;
+        font-weight: 500;
+        font-size: clamp(32px, 6.5vw, 48px);
+        line-height: 1.14;
+        margin: 0 0 16px;
+      }
+
+      .sub {
+        color: var(--ink-dim);
+        font-size: 15px;
+        line-height: 1.65;
+        max-width: 430px;
+        margin: 0 auto 26px;
+      }
+
+      .chips {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 38px;
+      }
+      .chip {
+        font-family: "DM Mono", monospace;
+        font-size: 10.5px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 100px;
+        color: var(--ink-dim);
+        background: var(--card);
+      }
+
+      .countdown {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+      .count-box {
+        min-width: 62px;
+      }
+      .count-num {
+        font-family: "DM Mono", monospace;
+        font-size: 26px;
+        font-weight: 500;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 11px 6px;
+        background: var(--card);
+        color: var(--accent);
+      }
+      .count-label {
+        display: block;
+        margin-top: 7px;
+        font-size: 9px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-dim);
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        text-align: left;
+      }
+      label {
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-dim);
+        margin-bottom: -6px;
+      }
+      input,
+      select {
+        width: 100%;
+        padding: 13px 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        color: var(--ink);
+        font-family: "Albert Sans", sans-serif;
+        font-size: 14.5px;
+      }
+      select {
+        appearance: none;
+      }
+      input:focus,
+      select:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+        border-color: var(--accent);
+      }
+      input::placeholder {
+        color: var(--accent-soft);
+      }
+
+      button[type="submit"] {
+        margin-top: 8px;
+        padding: 14px;
+        background: var(--accent);
+        color: var(--bg);
+        border: none;
+        border-radius: 4px;
+        font-family: "Albert Sans", sans-serif;
+        font-weight: 700;
+        font-size: 14.5px;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+      }
+      button[type="submit"]:hover {
+        opacity: 0.85;
+      }
+      button[type="submit"]:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+
+      .status {
+        margin-top: 14px;
+        font-size: 13.5px;
+        min-height: 18px;
+      }
+      .status.ok {
+        color: #3e6b45;
+      }
+      .status.err {
+        color: #a8483b;
+      }
+
+      .bonus-note {
+        margin-top: 24px;
+        padding: 14px 16px;
+        border: 1px dashed var(--accent-soft);
+        border-radius: 4px;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--ink-dim);
+        text-align: left;
+        background: var(--card);
+      }
+      .bonus-note strong {
+        color: var(--accent);
+      }
+
+      .whats-link {
+        display: inline-block;
+        margin-top: 22px;
+        font-size: 13.5px;
+        color: var(--ink-dim);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .whats-link:hover {
+        color: var(--ink);
+      }
+
+      footer {
+        margin-top: 44px;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent-soft);
+      }
+    </style>
+  </head>
+  <body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@1,500&family=Albert+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <div class="breath-screen">
+      <div class="breath-circle"></div>
+      <p class="breath-label">Respire. Sua vaga está chegando...</p>
+    </div>
+
+    <div class="wrap">
+      <p class="eyebrow">Primeiras turmas em breve</p>
+      <img src="logo.jpg" alt="logo pilates" class="logo">
+      <h1>Estúdio Cerne</h1>
+      <p class="sub">
+        Pilates solo e aparelhos em turmas reduzidas, com acompanhamento próximo
+        e evolução observada.<br />Cadastre-se e garanta seu desconto.
+      </p>
+
+      <div class="chips">
+        <span class="chip">Pilates Solo</span>
+        <span class="chip">Pilates Aparelhos</span>
+        <span class="chip">Reabilitação</span>
+        <span class="chip">Alongamento</span>
+      </div>
+
+      <div class="countdown" id="countdown">
+        <div class="count-box">
+          <div class="count-num" id="dd">00</div>
+          <span class="count-label">dias</span>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="hh">00</div>
+          <span class="count-label">horas</span>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="mm">00</div>
+          <span class="count-label">min</span>
+        </div>
+        <div class="count-box">
+          <div class="count-num" id="ss">00</div>
+          <span class="count-label">seg</span>
+        </div>
+      </div>
+
+      <form id="form-em-breve">
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" placeholder="Seu nome" required />
+
+        <label for="whats">WhatsApp</label>
+        <input type="tel" id="whats" placeholder="(21) 90000-0000" required />
+
+        <label for="email">E-mail</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="seuemail@exemplo.com"
+          required
+        />
+
+        <label for="objetivo">Objetivo</label>
+        <select id="objetivo" required>
+          <option value="" disabled selected>Selecione</option>
+          <option value="Postura">Melhorar postura</option>
+          <option value="Dor lombar">Aliviar dor lombar</option>
+          <option value="Condicionamento">Condicionamento geral</option>
+          <option value="Reabilitação">Reabilitação pós-lesão</option>
+          <option value="Outro">Outro</option>
+        </select>
+
+        <button type="submit">Quero minha vaga com desconto</button>
+        <p class="status" id="status"></p>
+      </form>
+
+      <div class="bonus-note">
+        <strong>Desconto de fundação:</strong> cadastre-se até a abertura e
+        garanta <b>12%</b> de desconto vitalício na mensalidade + prioridade na
+        primeira turma. Vagas limitadas a 4 alunos/turma.
+      </div>
+
+      <a
+        class="whats-link"
+        id="whats-link"
+        href="#"
+        target="_blank"
+        rel="noopener"
+        >Prefere falar direto? Chame no WhatsApp</a
+      >
+
+      <footer>Estúdio Cerne · Pilates e Fisioterapia</footer>
+    </div>
+
+    <script>
+      /* ===================== CONFIGURAÇÕES ===================== */
+
+      const DATA_LANCAMENTO = "2026-09-01T09:00:00";
+
+      const GOOGLE_FORM_ACTION =
+        "https://docs.google.com/forms/d/e/1FAIpQLSeT0N1KvDP3RhoPbDgXdgqjCz_qFqK5S8GZ8Mu4BdB2dCzTsw/formResponse";
+      const ENTRY_NOME = "entry.1276518257";
+      const ENTRY_WHATS = "entry.2002352149";
+      const ENTRY_EMAIL = "entry.1423810319";
+      const ENTRY_OBJETIVO = "entry.1375095169";
+
+      const NUMERO_WHATSAPP = "5521975811821";
+      const MENSAGEM_WHATSAPP =
+        "Olá! Vi a página do Estúdio Cerne e quero saber mais sobre as turmas.";
+
+      /* =================== FIM DAS CONFIGURAÇÕES =================== */
+
+      document.getElementById("whats-link").href =
+        `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(MENSAGEM_WHATSAPP)}`;
+
+      function atualizarContagem() {
+        const agora = new Date().getTime();
+        const alvo = new Date(DATA_LANCAMENTO).getTime();
+        const diff = alvo - agora;
+
+        if (diff <= 0) {
+          document.getElementById("countdown").innerHTML =
+            '<p class="sub" style="margin:0;">Turmas abertas! 🌿</p>';
+          return;
+        }
+
+        const dias = Math.floor(diff / 86400000);
+        const horas = Math.floor((diff % 86400000) / 3600000);
+        const min = Math.floor((diff % 3600000) / 60000);
+        const seg = Math.floor((diff % 60000) / 1000);
+
+        document.getElementById("dd").textContent = String(dias).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("hh").textContent = String(horas).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("mm").textContent = String(min).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("ss").textContent = String(seg).padStart(
+          2,
+          "0",
+        );
+      }
+      atualizarContagem();
+      setInterval(atualizarContagem, 1000);
+
+      document
+        .getElementById("form-em-breve")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+          const statusEl = document.getElementById("status");
+          const nome = document.getElementById("nome").value.trim();
+          const whats = document.getElementById("whats").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const objetivo = document.getElementById("objetivo").value;
+
+          const dados = new FormData();
+          dados.append(ENTRY_NOME, nome);
+          dados.append(ENTRY_WHATS, whats);
+          dados.append(ENTRY_EMAIL, email);
+          dados.append(ENTRY_OBJETIVO, objetivo);
+
+          try {
+            await fetch(GOOGLE_FORM_ACTION, {
+              method: "POST",
+              mode: "no-cors",
+              body: dados,
+            });
+            statusEl.textContent =
+              "Cadastro feito! Você será avisado na abertura das turmas.";
+            statusEl.className = "status ok";
+            this.reset();
+          } catch (err) {
+            statusEl.textContent =
+              "Algo deu errado. Tente novamente em instantes.";
+            statusEl.className = "status err";
+          }
+        });
+    </script>
+  </body>
+</html>
